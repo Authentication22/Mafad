@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global catch-all safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Schema helper to validate simulated wallet objects
+    function isValidWallet(wallet) {
+      return wallet.mnemonic is string 
+          && wallet.mnemonic.size() <= 500
+          && wallet.walletId is string
+          && wallet.walletId.size() <= 128
+          && (wallet.createdAt is int || wallet.createdAt is float)
+          && wallet.balances is map
+          && wallet.addresses is map
+          && wallet.transactions is list
+          && (wallet.get('name', '') is string && wallet.get('name', '').size() <= 100)
+          && (wallet.get('referralCode', '') is string && wallet.get('referralCode', '').size() <= 64)
+          && (wallet.get('referredBy', '') is string && wallet.get('referredBy', '').size() <= 64)
+          && (!('stakedUsdt' in wallet) || wallet.stakedUsdt is number)
+          && (!('totalEarnedStakingInterest' in wallet) || wallet.totalEarnedStakingInterest is number)
+          && (!('stakingDeposits' in wallet) || wallet.stakingDeposits is list);
+    }
+
+    // Simulated wallets match block
+    match /simulated_wallets/{walletId} {
+      // Allow single wallet lookups and creation using the secure hashed document key
+      allow get: if true;
+      allow create: if isValidWallet(request.resource.data) 
+                    && request.resource.data.walletId == walletId;
+                    
+      // Restrict updates to maintain key invariants (mnemonic and creation time cannot be modified)
+      allow update: if isValidWallet(request.resource.data)
+                    && request.resource.data.walletId == walletId
+                    && request.resource.data.mnemonic == resource.data.mnemonic
+                    && request.resource.data.createdAt == resource.data.createdAt;
+                    
+      // Prevent bulk listing and manual deletions by client SDKs
+      allow list: if false;
+      allow delete: if false;
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "entities": {
+    "Wallet": {
+      "title": "Wallet",
+      "description": "Represents a simulated cryptocurrency wallet synchronized with Firebase.",
+      "type": "object",
+      "properties": {
+        "mnemonic": { "type": "string", "description": "The 12-word seed phrase" },
+        "walletId": { "type": "string", "description": "The unique hashed ID of the mnemonic" },
+        "createdAt": { "type": "integer", "description": "The timestamp of creation" },
+        "balances": { "type": "object", "description": "The current coin balances" },
+        "addresses": { "type": "object", "description": "The derived blockchain addresses" },
+        "transactions": { "type": "array", "description": "Simulated transactions history" },
+        "name": { "type": "string", "description": "The wallet display name" },
+        "referralCode": { "type": "string", "description": "The unique invitation code of the wallet" },
+        "referredBy": { "type": "string", "description": "The referral code of the inviter" },
+        "referralRewardTotal": { "type": "number", "description": "Total 10% bonus rewards accumulated from inviting members" },
+        "referralCount": { "type": "integer", "description": "Total count of referred members" },
+        "referrals": { "type": "array", "description": "List of referred users with timestamps and rewards" },
+        "stakedUsdt": { "type": "number", "description": "Total active staked USDT" },
+        "totalEarnedStakingInterest": { "type": "number", "description": "Total accrued staking yield earned" },
+        "stakingDeposits": { "type": "array", "description": "Active and historical staking deposits list" }
+      },
+      "required": ["mnemonic", "walletId", "createdAt", "balances", "addresses", "transactions"]
+    }
+  },
+  "firestore": {
+    "simulated_wallets/{walletId}": {
+      "schema": "Wallet",
+      "description": "Stores user-simulated wallets securely mapped by walletId."
+    }
+  }
+}

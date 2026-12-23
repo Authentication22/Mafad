@@ -1,0 +1,812 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+}
+
+body {
+  background-color: #000000;
+  color: #f5f5f7;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+}
+
+/* Apple design utilities */
+.apple-blur {
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+.apple-blur-light {
+  background-color: rgba(22, 22, 23, 0.85);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+.apple-card {
+  background-color: #161617;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.apple-card-hover {
+  transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.apple-card-hover:hover {
+  transform: scale(1.008);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.apple-link {
+  color: #2997ff;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  transition: color 0.15s ease;
+}
+.apple-link:hover {
+  text-decoration: underline;
+  color: #52a9ff;
+}
+
+.apple-btn-primary {
+  background-color: #0071e3;
+  color: #ffffff;
+  border-radius: 9999px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.apple-btn-primary:hover {
+  background-color: #0077ed;
+  transform: scale(1.02);
+}
+.apple-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.apple-btn-secondary {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #f5f5f7;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.apple-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: scale(1.02);
+}
+
+/* Custom dark panel styles */
+.glass-panel {
+  background: #161617;
+}
+
+.glass-card-blue {
+  background: #161617;
+}
+
+.neon-glow-blue {
+  box-shadow: none !important;
+}
+
+.neon-glow-purple {
+  box-shadow: none !important;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Admin Workspace Apple Design System */
+#central-admin-workspace {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", sans-serif;
+  letter-spacing: -0.011em;
+}
+
+#central-admin-workspace input,
+#central-admin-workspace select,
+#central-admin-workspace textarea,
+#central-admin-workspace button {
+  font-family: inherit;
+}
+
+/* ==========================================================================
+   Apple Light Theme (حالت روز / Day Mode)
+   ========================================================================== */
+
+html.light,
+html.light body,
+body.light-theme,
+[data-theme="light"],
+html.light #root,
+html.light #cryptoex-dashboard-container {
+  background-color: #ffffff !important;
+  color: #1d1d1f !important;
+}
+
+/* Main background overrides on all routes except footer */
+html.light .bg-black:not(footer),
+html.light .bg-\[\#000000\]:not(footer),
+html.light .bg-\[\#111112\]:not(footer),
+html.light .bg-\[\#f5f5f7\]:not(footer):not(footer *),
+html.light .min-h-\[calc\(100vh-44px\)\].bg-black,
+html.light .min-h-screen:not(footer),
+html.light main:not(footer),
+html.light #dashboard-tab-content-container,
+html.light #view-accounts,
+html.light [id*="view-"] {
+  background-color: #ffffff !important;
+  color: #1d1d1f !important;
+}
+
+html.light footer {
+  background-color: #f5f5f7 !important;
+  color: #6e6e73 !important;
+}
+
+/* Glass & Apple Navigation Bar */
+html.light header,
+html.light .apple-blur,
+html.light header.apple-blur {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #e5e5ea !important;
+  box-shadow: none !important;
+  color: #1d1d1f !important;
+}
+
+html.light header > div,
+html.light #main-desktop-unified-nav,
+html.light header nav,
+html.light header nav button,
+html.light header nav a {
+  border: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+
+header,
+header > div,
+#main-desktop-unified-nav {
+  box-shadow: none !important;
+}
+
+#main-desktop-unified-nav,
+#main-desktop-unified-nav button,
+#main-desktop-unified-nav a {
+  border-bottom: none !important;
+  text-decoration: none !important;
+}
+
+html.light header nav button,
+html.light header button,
+html.light header span,
+html.light header a,
+html.light header div {
+  color: #1d1d1f !important;
+}
+
+html.light header button:hover {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+html.light .apple-blur-light {
+  background-color: #ffffff !important;
+  border-color: #e5e5ea !important;
+}
+
+/* Headings in Light Mode */
+html.light h1,
+html.light h2,
+html.light h3,
+html.light h4,
+html.light h5,
+html.light h6,
+html.light strong,
+html.light b {
+  color: #1d1d1f !important;
+}
+
+/* Card & Panel backgrounds across all pages & opacity variants */
+html.light .bg-\[\#070709\],
+html.light .bg-\[\#09090b\],
+html.light .bg-\[\#0a0a0b\]:not(.fixed),
+html.light .bg-\[\#0a0a0b\]\/85:not(.fixed),
+html.light .bg-\[\#0a0a0c\],
+html.light .bg-\[\#0b0b0c\],
+html.light .bg-\[\#0b0b0d\],
+html.light .bg-\[\#0c0c0d\],
+html.light .bg-\[\#0c0c0f\],
+html.light .bg-\[\#0c0c10\],
+html.light .bg-\[\#0d0d0e\],
+html.light .bg-\[\#0d0d10\],
+html.light .bg-\[\#0e0e11\],
+html.light .bg-\[\#0e0e12\],
+html.light .bg-\[\#111112\],
+html.light .bg-\[\#111112\]\/20,
+html.light .bg-\[\#111114\],
+html.light .bg-\[\#121215\],
+html.light .bg-\[\#121216\],
+html.light .bg-\[\#141415\],
+html.light .bg-\[\#141416\],
+html.light .bg-\[\#15151a\],
+html.light .bg-\[\#161617\],
+html.light .bg-\[\#161617\]\/90,
+html.light .bg-\[\#161617\]\/95,
+html.light .bg-\[\#161617\]\/50,
+html.light .bg-\[\#16161b\],
+html.light .bg-\[\#16161c\],
+html.light .bg-\[\#17171c\],
+html.light .bg-\[\#17171d\],
+html.light .bg-\[\#181820\],
+html.light .bg-\[\#1a1a1b\],
+html.light .bg-\[\#1a1a22\],
+html.light .bg-\[\#1a1a23\],
+html.light .bg-\[\#1b1b1d\],
+html.light .bg-\[\#1b1b1d\]\/80,
+html.light .bg-\[\#1c1c1e\],
+html.light .bg-\[\#1c1c1f\],
+html.light .bg-\[\#1c1c22\],
+html.light .bg-\[\#1d1d1f\],
+html.light .bg-\[\#1e1e20\],
+html.light .bg-\[\#1e1e20\]\/60,
+html.light .bg-\[\#1e1e20\]\/40,
+html.light .bg-\[\#1e1e22\],
+html.light .bg-\[\#1f1f23\],
+html.light .bg-\[\#1f1f25\],
+html.light .bg-\[\#202023\],
+html.light .bg-\[\#202024\],
+html.light .bg-\[\#222224\],
+html.light .bg-\[\#222225\],
+html.light .bg-\[\#222226\],
+html.light .bg-\[\#22222a\],
+html.light .bg-\[\#242426\],
+html.light .bg-\[\#252535\],
+html.light .bg-\[\#28282b\],
+html.light .bg-\[\#2a2a2c\],
+html.light .bg-\[\#2a2a2d\],
+html.light .bg-\[\#2c2c2e\],
+html.light .bg-\[\#2d2d30\],
+html.light .bg-\[\#343437\],
+html.light .bg-\[\#38383c\],
+html.light .bg-\[\#424245\],
+html.light .apple-card,
+html.light .glass-panel,
+html.light .glass-card-blue,
+html.light #mt5-account-card {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border-color: #e5e5ea !important;
+  color: #1d1d1f !important;
+  box-shadow: none !important;
+}
+
+html.light #mt5-account-card .from-\[\#1d1d1f\],
+html.light #mt5-account-card .via-\[\#161618\],
+html.light #mt5-account-card .to-\[\#0c0c0d\] {
+  background: #ffffff !important;
+  background-image: none !important;
+}
+
+/* Selected Staking Plan Card in Earn tab */
+html.light .bg-\[\#1a2332\] {
+  background-color: #f0f7ff !important;
+  border-color: #0071e3 !important;
+  color: #1d1d1f !important;
+}
+
+/* Secondary chips, sub-blocks, and segmented bars inside cards */
+html.light .bg-\[\#161617\] .bg-\[\#1e1e20\],
+html.light .bg-\[\#161617\] .bg-\[\#242426\],
+html.light .bg-\[\#161617\] .bg-\[\#2a2a2c\],
+html.light .bg-\[\#161617\] .bg-\[\#2d2d30\],
+html.light .bg-white .bg-\[\#1e1e20\],
+html.light .bg-white .bg-\[\#242426\],
+html.light .bg-white .bg-\[\#2a2a2c\],
+html.light .bg-white .bg-\[\#2d2d30\],
+html.light .bg-\[\#1e1e20\]:not([class*="rounded-3xl"]):not([class*="p-5"]):not([class*="p-6"]),
+html.light .bg-white\/\[0\.02\],
+html.light .bg-white\/\[0\.03\],
+html.light .bg-white\/\[0\.04\],
+html.light .bg-white\/\[0\.06\],
+html.light .bg-white\/\[0\.08\],
+html.light .bg-white\/5,
+html.light .bg-white\/10,
+html.light .bg-white\/15,
+html.light .bg-black\/40 {
+  background-color: #f2f2f7 !important;
+  border-color: #e5e5ea !important;
+  color: #1d1d1f !important;
+}
+
+/* Active segmented control button inside tabs & Trade panel */
+html.light .bg-black\/40 .bg-\[\#2c2c2e\],
+html.light .bg-black\/40 .bg-\[\#2a2a2d\],
+html.light .bg-\[\#1e1e20\] .bg-\[\#2a2a2d\],
+html.light #accounts-positions-panel .bg-\[\#2a2a2d\],
+html.light #bottom-open-positions-trade-view .bg-\[\#2c2c2e\] {
+  background-color: #ffffff !important;
+  color: #1d1d1f !important;
+  border-color: #e5e5ea !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* ==========================================================================
+   Trade Terminal (صحفه ترید) Light Mode Enhancements
+   ========================================================================== */
+html.light #view-trade,
+html.light #trade-split-layout,
+html.light #tradingview-large-container,
+html.light #active-trading-ticket-panel,
+html.light #bottom-open-positions-trade-view {
+  background-color: #ffffff !important;
+  color: #1d1d1f !important;
+  border-color: #e5e5ea !important;
+}
+
+html.light #tradingview-stats-header {
+  border-bottom-color: #e5e5ea !important;
+}
+
+/* Trading split layout borders */
+html.light #trade-split-layout > div {
+  border-color: #e5e5ea !important;
+}
+
+/* High contrast indicators on the Trade page in Light mode */
+html.light #view-trade .text-emerald-400,
+html.light #trade-split-layout .text-emerald-400 {
+  color: #059669 !important; /* emerald-600 */
+}
+
+html.light #view-trade .text-rose-400,
+html.light #trade-split-layout .text-rose-400 {
+  color: #e11d48 !important; /* rose-600 */
+}
+
+html.light #view-trade .text-\[\#2997ff\],
+html.light #trade-split-layout .text-\[\#2997ff\] {
+  color: #0071e3 !important; /* Apple blue */
+}
+
+/* Table rows inside trade positions and history */
+html.light #bottom-open-positions-trade-view .bg-\[\#1b1b1d\]\/80,
+html.light #bottom-open-positions-trade-view .bg-\[\#1b1b1d\] {
+  background-color: #f9f9fb !important;
+  border-color: #e5e5ea !important;
+  color: #1d1d1f !important;
+}
+
+html.light #bottom-open-positions-trade-view .bg-\[\#1b1b1d\]\/80:hover,
+html.light #bottom-open-positions-trade-view .hover\:bg-\[\#202024\]:hover {
+  background-color: #f2f2f7 !important;
+}
+
+/* Trade ticket form inputs and sliders */
+html.light #active-trading-ticket-panel input[type="number"],
+html.light #active-trading-ticket-panel input[type="text"] {
+  background-color: #ffffff !important;
+  border-color: #d1d1d6 !important;
+  color: #1d1d1f !important;
+}
+
+html.light #active-trading-ticket-panel input[type="range"] {
+  background-color: #d1d1d6 !important;
+}
+
+/* Specific Tab Highlights in Light Mode */
+html.light #equity-chart-container line {
+  stroke: #e5e5ea !important;
+}
+
+html.light select option {
+  background-color: #ffffff !important;
+  color: #1d1d1f !important;
+}
+
+html.light .divide-\[\#222224\] > * {
+  border-color: #e5e5ea !important;
+}
+
+/* Hover states */
+html.light .hover\:bg-white\/10:hover,
+html.light .hover\:bg-white\/15:hover,
+html.light .hover\:bg-white\/\[0\.14\]:hover,
+html.light .hover\:bg-\[\#1c1c1e\]:hover,
+html.light .hover\:bg-\[\#202023\]:hover,
+html.light .hover\:bg-\[\#222225\]:hover,
+html.light .hover\:bg-\[\#2d2d30\]:hover,
+html.light .hover\:bg-\[\#343437\]:hover,
+html.light .hover\:bg-\[\#38383c\]:hover {
+  background-color: #f2f2f7 !important;
+}
+
+/* CRITICAL: Primary CTA buttons, solid badges & active indicators MUST keep pure white text */
+html.light .bg-\[\#0071e3\],
+html.light .bg-\[\#0071e3\] *,
+html.light .bg-\[\#0077ed\],
+html.light .bg-\[\#0077ed\] *,
+html.light .bg-blue-600,
+html.light .bg-blue-600 *,
+html.light .bg-blue-500,
+html.light .bg-blue-500 *,
+html.light .bg-emerald-600,
+html.light .bg-emerald-600 *,
+html.light .bg-emerald-500,
+html.light .bg-emerald-500 *,
+html.light .bg-green-600,
+html.light .bg-green-600 *,
+html.light .bg-green-500,
+html.light .bg-green-500 *,
+html.light .bg-rose-600,
+html.light .bg-rose-600 *,
+html.light .bg-rose-500,
+html.light .bg-rose-500 *,
+html.light .bg-red-600,
+html.light .bg-red-600 *,
+html.light .bg-red-500,
+html.light .bg-red-500 *,
+html.light .bg-purple-600,
+html.light .bg-purple-600 *,
+html.light .bg-indigo-600,
+html.light .bg-indigo-600 *,
+html.light .apple-btn-primary,
+html.light .apple-btn-primary *,
+html.light button.bg-\[\#0071e3\],
+html.light button.bg-\[\#0077ed\],
+html.light button[class*="bg-\[\#0071e3\]"] span,
+html.light button[class*="bg-\[\#0071e3\]"] svg,
+html.light button[class*="bg-\[\#0077ed\]"] span,
+html.light button[class*="bg-\[\#0077ed\]"] svg,
+html.light button[class*="bg-emerald"] span,
+html.light button[class*="bg-emerald"] svg,
+html.light button[class*="bg-rose"] span,
+html.light button[class*="bg-rose"] svg,
+html.light button[class*="bg-red"] span,
+html.light button[class*="bg-red"] svg,
+html.light .btn-trade-buy,
+html.light .btn-trade-buy *,
+html.light .btn-trade-sell,
+html.light .btn-trade-sell *,
+html.light button.bg-emerald-500,
+html.light button.bg-emerald-500 *,
+html.light button.bg-rose-500,
+html.light button.bg-rose-500 *,
+html.light #dashboard-toast,
+html.light #dashboard-toast * {
+  color: #ffffff !important;
+  fill: currentColor;
+}
+
+/* Identity Verification (احراز هویت) - Zero Card Shadows & Clean Light/Dark Styling */
+#identity-verification-component,
+#identity-verification-component *,
+[id*="identity-verification"],
+[id*="identity-verification"] *,
+#fullscreen-camera-modal,
+#fullscreen-camera-modal * {
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+}
+
+/* Light Mode Sign Out (خروج از حساب) button */
+html.light #cryptoex-logout-row-btn {
+  background-color: #fff1f2 !important;
+  border-color: #fecdd3 !important;
+  color: #e11d48 !important;
+}
+html.light #cryptoex-logout-row-btn:hover {
+  background-color: #ffe4e6 !important;
+}
+html.light #cryptoex-logout-row-btn span {
+  color: #e11d48 !important;
+}
+html.light #cryptoex-logout-row-btn svg {
+  color: #e11d48 !important;
+}
+html.light #cryptoex-logout-row-btn > div > div {
+  background-color: #ffe4e6 !important;
+  color: #e11d48 !important;
+}
+
+/* Typography on light backgrounds */
+html.light .text-white:not([class*="bg-\[\#0071e3\]"]):not([class*="bg-\[\#0077ed\]"]):not([class*="bg-blue"]):not([class*="bg-emerald"]):not([class*="bg-green"]):not([class*="bg-rose"]):not([class*="bg-red"]):not([class*="bg-purple"]):not([class*="bg-indigo"]):not(.btn-trade-buy *):not(.btn-trade-sell *):not(button[class*="bg-emerald"] *):not(button[class*="bg-rose"] *),
+html.light .text-\[\#f5f5f7\],
+html.light .text-\[\#e3e3e6\],
+html.light .text-\[\#d2d2d7\],
+html.light .text-slate-100,
+html.light .text-slate-200,
+html.light .text-slate-300,
+html.light .text-zinc-100,
+html.light .text-zinc-200,
+html.light .text-zinc-300 {
+  color: #1d1d1f !important;
+}
+
+html.light .text-slate-400,
+html.light .text-slate-500,
+html.light .text-\[\#86868b\],
+html.light .text-\[\#555558\],
+html.light .text-\[\#a1a1a6\],
+html.light .text-zinc-400,
+html.light .text-zinc-500 {
+  color: #6e6e73 !important;
+}
+
+/* Borders in Light Mode */
+html.light .border-white\/5,
+html.light .border-white\/10,
+html.light .border-white\/15,
+html.light .border-white\/20,
+html.light .border-white\/25,
+html.light .border-white\/30,
+html.light .border-\[\#19191e\],
+html.light .border-\[\#1d1d22\],
+html.light .border-\[\#1f1f23\],
+html.light .border-\[\#222224\],
+html.light .border-\[\#23232a\],
+html.light .border-\[\#23232b\],
+html.light .border-\[\#23232c\],
+html.light .border-\[\#25252b\],
+html.light .border-\[\#25252f\],
+html.light .border-\[\#2d2d30\],
+html.light .border-\[\#2d2d35\],
+html.light .border-\[\#333\],
+html.light .border-\[\#333336\],
+html.light .border-\[\#333336\]\/40,
+html.light .border-\[\#333336\]\/60,
+html.light .border-\[\#424245\],
+html.light .border-\[\#424245\]\/40,
+html.light .border-\[\#424245\]\/60,
+html.light .border-\[\#444\],
+html.light .border-slate-800,
+html.light .border-slate-700,
+html.light .border-zinc-800,
+html.light .border-zinc-700 {
+  border-color: #e5e5ea !important;
+}
+
+/* Forms & inputs */
+html.light input:not([type="checkbox"]):not([type="radio"]):not(.bg-transparent),
+html.light select,
+html.light textarea {
+  background-color: #ffffff !important;
+  color: #1d1d1f !important;
+  border-color: #d1d1d6 !important;
+}
+
+html.light input.bg-transparent,
+html.light .bg-transparent input {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #86868b !important;
+}
+
+html.light input:focus,
+html.light select:focus,
+html.light textarea:focus {
+  border-color: #0071e3 !important;
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.15) !important;
+}
+
+/* Modals & Backdrops */
+html.light .fixed.inset-0.bg-black\/80,
+html.light .fixed.inset-0.bg-black\/85,
+html.light .fixed.inset-0.bg-black\/70,
+html.light .fixed.inset-0.bg-black\/60,
+html.light .fixed.inset-0.bg-black\/50,
+html.light .fixed.inset-0.bg-black\/40,
+html.light .fixed.inset-0[class*="bg-black"],
+html.light .fixed.inset-0[class*="bg-\[\#0a0a0b\]"],
+html.light .fixed.inset-0[class*="bg-\[\#070709\]"],
+html.light .fixed.inset-0[class*="bg-\[\#111112\]"] {
+  background-color: rgba(0, 0, 0, 0.45) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+html.light .fixed.inset-0 .bg-\[\#161617\],
+html.light .fixed.inset-0 .bg-\[\#1c1c1e\],
+html.light .fixed.inset-0 [class*="rounded-3xl"][class*="p-"] {
+  background-color: #ffffff !important;
+  border-color: #e5e5ea !important;
+  color: #1d1d1f !important;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* Tables and lists in Light Mode */
+html.light table {
+  background-color: #ffffff !important;
+}
+html.light tr,
+html.light td {
+  border-color: #e5e5ea !important;
+  color: #1d1d1f !important;
+}
+
+html.light th {
+  background-color: #f5f5f7 !important;
+  color: #6e6e73 !important;
+  border-color: #e5e5ea !important;
+}
+
+html.light tr:hover td {
+  background-color: rgba(0, 0, 0, 0.02) !important;
+}
+
+/* Ribbon announcement */
+html.light .bg-\[\#161617\].border-b {
+  background-color: #f0f0f4 !important;
+  border-color: #e5e5ea !important;
+  color: #1d1d1f !important;
+}
+
+/* Apple Hero Device Frame */
+html.light .from-\[\#2a2a2c\] {
+  --tw-gradient-from: #e5e5ea !important;
+}
+html.light .via-\[\#1a1a1b\] {
+  --tw-gradient-via: #f2f2f7 !important;
+}
+html.light .to-\[\#121213\] {
+  --tw-gradient-to: #ffffff !important;
+}
+html.light .shadow-\[0_25px_60px_-15px_rgba\(0\,0\,0\,0\.9\)\] {
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.12) !important;
+}
+html.light .w-28.h-5.bg-black {
+  background-color: #d1d1d6 !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Support Chat in Light Mode */
+html.light #support-chat-widget {
+  background-color: #ffffff !important;
+  border-color: #e5e5ea !important;
+}
+html.light #support-chat-widget .bg-\[\#1e1e20\]\/60 {
+  background-color: #f9f9fb !important;
+  border-color: #e5e5ea !important;
+}
+html.light #chat-messages-container {
+  background-color: #fbfbfd !important;
+}
+html.light #chat-messages-container .bg-\[\#222224\] {
+  background-color: #f2f2f7 !important;
+  color: #1d1d1f !important;
+  border-color: #e5e5ea !important;
+}
+html.light #chat-messages-container .bg-\[\#0071e3\] {
+  background-color: #0071e3 !important;
+  color: #ffffff !important;
+}
+
+/* AI Robot Console in Light Mode */
+html.light #ai-robot-page .bg-\[\#0b0b0c\] {
+  background-color: #f9f9fb !important;
+  border-color: #e5e5ea !important;
+}
+html.light #ai-robot-page .bg-\[\#141415\] {
+  background-color: #f0f0f4 !important;
+  border-color: #e5e5ea !important;
+  color: #1d1d1f !important;
+}
+
+/* Central Admin Workspace */
+html.light #central-admin-workspace {
+  background-color: #f5f5f7 !important;
+  color: #1d1d1f !important;
+}
+html.light #admin-sidebar,
+html.light #admin-sidebar > div {
+  background-color: #ffffff !important;
+  border-color: #e5e5ea !important;
+  color: #1d1d1f !important;
+}
+html.light #admin-sidebar input {
+  background-color: #f5f5f7 !important;
+  border-color: #e5e5ea !important;
+}
+
+/* Mobile bottom navigation */
+html.light #mobile-bottom-tabs-nav {
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  border-top: 1px solid #e5e5ea !important;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.05) !important;
+}
+
+html.light #mobile-bottom-tabs-nav button span {
+  color: #1d1d1f !important;
+}
+
+/* Footer in Light Mode */
+html.light footer {
+  background-color: #f5f5f7 !important;
+  border-top: 1px solid #e5e5ea !important;
+  color: #48484a !important;
+}
+
+html.light footer a,
+html.light footer button,
+html.light footer span,
+html.light footer li {
+  color: #48484a !important;
+}
+
+html.light footer a:hover,
+html.light footer button:hover {
+  color: #0071e3 !important;
+}
+
+/* ==========================================================================
+   Mobile Display - Matched to Tablet Mode (مارجین و استایل متناسب با حالت تبلت)
+   ========================================================================== */
+@media (max-width: 768px) {
+  #dashboard-tab-content-container:not(.trade-tab-active) {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  #view-accounts,
+  #ai-robot-page,
+  #view-insights,
+  #view-performance,
+  #view-profile,
+  #view-support {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 100% !important;
+  }
+}
+
+/* Universal rule: Remove all shadows from all cards across all pages and modes */
+.apple-card,
+.apple-card-hover,
+.glass-panel,
+.glass-card-blue,
+#mt5-account-card,
+#accounts-positions-panel,
+#referral-accounts-banner,
+#profile-user-card,
+#profile-referral-card,
+#equity-chart-container,
+#usdt-staking-section,
+#support-chat-widget,
+#ai-robot-page > div,
+[class*="shadow-"],
+[class*="shadow"] {
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+}
+
+
+
